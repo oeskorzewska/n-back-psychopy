@@ -1,4 +1,4 @@
-"""Logika zadania n-back"""
+"""Logika zadania n-back bez PsychoPy - dzięki temu da się ją testować."""
 import random
 
 
@@ -46,3 +46,19 @@ def next_n(n, acc, up, down, n_min, n_max):
     if acc < down:
         return max(n - 1, n_min)
     return n
+
+
+def decision(n, acc, up, down, n_min, n_max):
+    """Zwraca (nowe_n, komunikat) - decyzja po zakończonym bloku."""
+    new_n = next_n(n, acc, up, down, n_min, n_max)
+    if new_n > n:
+        text = f"Przechodzisz na wyższy poziom: {new_n}-back."
+    elif new_n < n:
+        text = f"Wracasz na niższy poziom: {new_n}-back."
+    elif acc >= up:
+        text = f"Jesteś na najwyższym poziomie ({n}-back) - zostajesz."
+    elif acc < down:
+        text = f"Jesteś na najniższym poziomie ({n}-back) - zostajesz."
+    else:
+        text = f"Zostajesz na tym samym poziomie: {n}-back."
+    return new_n, text

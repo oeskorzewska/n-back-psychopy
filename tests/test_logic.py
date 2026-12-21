@@ -27,3 +27,11 @@ def test_accuracy():
                                        (3, 0.69, 2), (1, 0.0, 1), (5, 1.0, 5)])
 def test_next_n(n, acc, exp):
     assert logic.next_n(n, acc, 0.85, 0.70, 1, 5) == exp
+
+
+@pytest.mark.parametrize("n,acc,exp_n,word", [
+    (1, 0.90, 2, "wyższy"), (3, 0.50, 2, "niższy"), (2, 0.78, 2, "tym samym"),
+    (5, 0.95, 5, "najwyższym"), (1, 0.40, 1, "najniższym")])
+def test_decision_message(n, acc, exp_n, word):
+    new_n, text = logic.decision(n, acc, 0.85, 0.70, 1, 5)
+    assert new_n == exp_n and word in text

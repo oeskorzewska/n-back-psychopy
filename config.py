@@ -1,4 +1,4 @@
-"""Wszystkie parametry w jednym miejscu"""
+"""Wszystkie parametry w jednym miejscu. Zmieniasz tutaj, nigdzie indziej."""
 
 N_START = 1           # poziom na początku sesji
 N_MIN, N_MAX = 1, 5   # zakres poziomów n
@@ -16,7 +16,8 @@ RESP_KEY = "space"
 QUIT_KEY = "escape"
 
 TRAIN_N = 1           # poziom treningu
-TRAIN_TRIALS = 12     # próby oceniane w treningu
+TRAIN_TRIALS = 10     # próby oceniane w treningu
 
-FULLSCREEN = False
+FULLSCREEN = False      # domyślnie; można zmienić w oknie startowym
+WINDOW_SIZE = (1280, 800)  # rozmiar okna, gdy nie pełny ekran (szer., wys. w px)
 DATA_DIR = "data"

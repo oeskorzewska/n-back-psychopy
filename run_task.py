@@ -1,4 +1,4 @@
-"""Zadanie n-back -- python run_task.py"""
+"""Zadanie n-back (PsychoPy). Uruchom:  python run_task.py"""
 import csv
 import os
 import random
@@ -58,7 +58,7 @@ def run_trial(win, stim, fix, clock, fps, letter):
     return pressed, rt
 
 
-def run_block(win, stim, fix, clock, fps, writer, pid, phase, block, n, n_eval, feedback):
+def run_block(win, stim, fix, clock, fps, writer, pid, phase, block, n, n_eval):
     seq, targets = logic.make_sequence(n, n_eval, C.TARGET_PROB, C.LETTERS)
     title = "TRENING" if phase == "training" else f"Blok {block}/{C.N_BLOCKS}"
     show(win, f"{title}\n\n{n}-back\n\nSPACJA = start")
@@ -72,17 +72,11 @@ def run_block(win, stim, fix, clock, fps, writer, pid, phase, block, n, n_eval, 
                              response=int(pressed), outcome=outcome, rt_ms=rt))
         if evaluated:
             outcomes.append(outcome)
-            if feedback:
-                ok = outcome in ("hit", "cr")
-                visual.TextStim(win, text="Dobrze" if ok else "Źle",
-                                color="green" if ok else "red", height=0.08).draw()
-                win.flip()
-                core.wait(0.5)
     return logic.accuracy(outcomes)
 
 
 def main():
-    info = {"kod uczestnika": ""}
+    info = {"kod uczestnika": "", "pełny ekran": C.FULLSCREEN}
     if not gui.DlgFromDict(info, title="N-back").OK:
         return
     pid = info["kod uczestnika"].strip() or "P00"
@@ -93,7 +87,8 @@ def main():
     writer = csv.DictWriter(f, fieldnames=FIELDS)
     writer.writeheader()
 
-    win = visual.Window(fullscr=C.FULLSCREEN, color="black", units="height")
+    win = visual.Window(size=C.WINDOW_SIZE, fullscr=info["pełny ekran"],
+                        color="black", units="height")
     fps = win.getActualFrameRate() or 60.0
     stim = visual.TextStim(win, text="", height=0.15)
     fix = visual.TextStim(win, text="+", height=0.08)
@@ -102,17 +97,21 @@ def main():
     try:
         show(win, INSTRUCTION)
         acc = run_block(win, stim, fix, clock, fps, writer, pid, "training", 0,
-                        C.TRAIN_N, C.TRAIN_TRIALS, feedback=True)
-        show(win, f"Koniec treningu (trafność {acc:.0%}).\n\nSPACJA = zadanie właściwe")
+                        C.TRAIN_N, C.TRAIN_TRIALS)
+        show(win, f"Koniec treningu.\n\nTwój wynik: {acc:.0%} poprawnych odpowiedzi.\n\n"
+                  "SPACJA = zadanie właściwe")
 
         n = C.N_START
         for b in range(1, C.N_BLOCKS + 1):
             acc = run_block(win, stim, fix, clock, fps, writer, pid, "test", b, n,
-                            C.TRIALS_PER_BLOCK, feedback=False)
-            n = logic.next_n(n, acc, C.UP_ACC, C.DOWN_ACC, C.N_MIN, C.N_MAX)
+                            C.TRIALS_PER_BLOCK)
+            n, msg = logic.decision(n, acc, C.UP_ACC, C.DOWN_ACC, C.N_MIN, C.N_MAX)
             f.flush()
-            if b < C.N_BLOCKS:
-                show(win, f"Koniec bloku {b}. Chwila przerwy.\n\nSPACJA = dalej")
+            last = b == C.N_BLOCKS
+            show(win, f"Koniec bloku {b}/{C.N_BLOCKS}.\n\n"
+                      f"Twój wynik: {acc:.0%} poprawnych odpowiedzi.\n\n"
+                      f"{'To był ostatni blok.' if last else msg}\n\n"
+                      "SPACJA = dalej")
         show(win, "Koniec. Dziękujemy!\n\nSPACJA = zakończ")
     except Quit:
         print("Przerwano klawiszem ESC - dane do tej pory zapisane.")
