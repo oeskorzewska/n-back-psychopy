@@ -83,7 +83,7 @@ def main():
 
     os.makedirs(C.DATA_DIR, exist_ok=True)
     path = os.path.join(C.DATA_DIR, f"{pid}_{datetime.now():%Y%m%d_%H%M%S}.csv")
-    f = open(path, "w", newline="", encoding="utf-8")
+    f = open(path, "w", newline="", encoding="utf-8", buffering=1)  # zapis wiersz po wierszu
     writer = csv.DictWriter(f, fieldnames=FIELDS)
     writer.writeheader()
 

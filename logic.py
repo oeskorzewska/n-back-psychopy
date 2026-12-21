@@ -1,4 +1,4 @@
-"""Logika zadania n-back bez PsychoPy - dzięki temu da się ją testować."""
+"""Logika zadania n-back"""
 import random
 
 

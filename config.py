@@ -1,4 +1,4 @@
-"""Wszystkie parametry w jednym miejscu. Zmieniasz tutaj, nigdzie indziej."""
+"""Wszystkie parametry w jednym miejscu"""
 
 N_START = 1           # poziom na początku sesji
 N_MIN, N_MAX = 1, 5   # zakres poziomów n
@@ -21,3 +21,5 @@ TRAIN_TRIALS = 10     # próby oceniane w treningu
 FULLSCREEN = False      # domyślnie; można zmienić w oknie startowym
 WINDOW_SIZE = (1280, 800)  # rozmiar okna, gdy nie pełny ekran (szer., wys. w px)
 DATA_DIR = "data"
+
+
