@@ -11,15 +11,25 @@ python analyze.py data/<plik>.csv  # raport .md + wykres .png obok pliku CSV
 python -m pytest                   # testy logiki i analizy
 ```
 
+## Dwie wersje zadania
+| Wersja | Plik | Jak uruchomić |
+|---|---|---|
+| Kodowa (Coder) | `run_task.py` | `python run_task.py` albo przycisk „Run" w PsychoPy Coder |
+| Graficzna (Builder) | `nback_graficznie.psyexp` | otworzyć w PsychoPy Builder i kliknąć „Run" |
+
+Obie wersje realizują to samo zadanie: instrukcja, trening, bloki testowe,
+odpowiedź spacją. Raport (`analyze.py`) działa wyłącznie na plikach CSV.
+
 ## Pliki
 | Plik | Co robi |
 |---|---|
 | `config.py` | wszystkie parametry (poziomy n, progi, czasy, liczba bloków) |
-| `logic.py` | sekwencje, punktacja, reguła adaptacji (bez PsychoPy, testowalne) |
+| `logic.py` | sekwencje, punktacja, reguła adaptacji |
 | `run_task.py` | zadanie w PsychoPy: instrukcja, trening, bloki, zapis CSV |
+| `nback_graficznie.psyexp` | ta sama procedura zbudowana graficznie w PsychoPy Builder |
 | `analyze.py` | raport z sesji: trafność, RT, osiągnięty poziom, wykres |
 | `tests/` | testy pytest |
-| `data/` | dane sesji |
+| `data/` | dane sesji (nie trafiają do repozytorium) |
 
 ## Reguła adaptacji
 Po każdym bloku: trafność >= 85% -> n+1; < 70% -> n-1; inaczej bez zmian (n w [1, 5]).
@@ -32,8 +42,9 @@ response, outcome (hit/miss/fa/cr), rt_ms`
 
 ## Stan projektu (WP)
 - [x] WP2 logika + testy
-- [x] WP3 pierwsza działająca wersja zadania (instrukcja, trening, bloki, adaptacja)
-- [x] WP5 prosty raport
-- [ ] WP4 pseudonimizacja ID, status sesji przerwanej
+- [x] WP3 działająca wersja zadania (instrukcja, trening, bloki, adaptacja) oraz wersja graficzna w Builderze
+- [x] WP4 kod uczestnika (pseudonim), zapis CSV wiersz po wierszu, zachowanie danych z przerwanej sesji
+- [x] WP5 prosty raport z wykresem
+- [ ] WP4 jawny znacznik statusu sesji (ukończona / przerwana)
 - [ ] WP5 d', kontrola jakości danych
-- [ ] WP6 sesje pilotażowe na prawdziwym ekranie, weryfikacja czasu bodźca
+- [ ] WP6 sesje pilotażowe, weryfikacja czasu bodźca
