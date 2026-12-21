@@ -115,7 +115,7 @@ def main():
         show(win, "Koniec. Dziękujemy!\n\nSPACJA = zakończ")
     except Quit:
         print("Przerwano klawiszem ESC - dane do tej pory zapisane.")
-    finally:  # dane zostają także po przerwaniu
+    finally:  
         f.close()
         win.close()
         print("Zapisano:", path)
