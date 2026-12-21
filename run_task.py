@@ -1,4 +1,4 @@
-"""Zadanie n-back (PsychoPy). Uruchom:  python run_task.py"""
+"""Zadanie n-back -- python run_task.py"""
 import csv
 import os
 import random
